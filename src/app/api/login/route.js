@@ -5,7 +5,7 @@ const users = [
     {
         id: 1,
         email: "admin@example.com",
-        password: "$2b$10$hol9UdvRQ0i8Y3gwSex3sORiBc6bNGlBiopOJFq3ohOTKQ4.z9sKK", // كلمة المرور المشفرة الجديدة
+        password: "$2b$10$hol9UdvRQ0i8Y3gwSex3sORiBc6bNGlBiopOJFq3ohOTKQ4.z9sKK", 
     },
 ];
 
@@ -13,7 +13,6 @@ export async function POST(req) {
     try {
         const { email, password } = await req.json();
 
-        // البحث عن المستخدم
         const user = users.find((u) => u.email === email);
         if (!user)
             return new Response(
@@ -21,7 +20,6 @@ export async function POST(req) {
                 { status: 401 }
             );
 
-        // التحقق من كلمة المرور
         const isMatch = await bcrypt.compare(password, user.password);
         if (!isMatch)
             return new Response(
@@ -29,7 +27,6 @@ export async function POST(req) {
                 { status: 401 }
             );
 
-        // إنشاء JWT
         const token = jwt.sign(
             { id: user.id, email: user.email },
             "secret123",
